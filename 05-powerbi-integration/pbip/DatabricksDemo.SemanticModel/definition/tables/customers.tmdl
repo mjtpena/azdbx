@@ -1,0 +1,87 @@
+/// Customers table - Customer master data from Databricks Unity Catalog
+table customers
+	lineageTag: e5f6a7b8-c9d0-1234-5678-90abcdef0123
+	
+	column customer_id
+		dataType: int64
+		formatString: 0
+		lineageTag: f6a7b8c9-d0e1-2345-6789-0abcdef01234
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column customer_name
+		dataType: string
+		lineageTag: a7b8c9d0-e1f2-3456-7890-abcdef012345
+		summarizeBy: none
+		sourceColumn: customer_name
+
+	column email
+		dataType: string
+		lineageTag: b8c9d0e1-f2a3-4567-8901-bcdef0123456
+		summarizeBy: none
+		sourceColumn: email
+
+	column segment
+		dataType: string
+		lineageTag: c9d0e1f2-a3b4-5678-9012-cdef01234567
+		summarizeBy: none
+		sourceColumn: segment
+
+	column region
+		dataType: string
+		lineageTag: d0e1f2a3-b4c5-6789-0123-def012345678
+		summarizeBy: none
+		sourceColumn: region
+
+	column signup_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e1f2a3b4-c5d6-7890-1234-ef0123456789
+		summarizeBy: none
+		sourceColumn: signup_date
+
+	column is_active
+		dataType: boolean
+		lineageTag: f2a3b4c5-d6e7-8901-2345-f01234567890
+		summarizeBy: none
+		sourceColumn: is_active
+
+	column lifetime_value
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: a3b4c5d6-e7f8-9012-3456-012345678901
+		summarizeBy: sum
+		sourceColumn: lifetime_value
+
+	/// Total number of customers
+	measure 'Total Customers' = COUNTROWS(customers)
+		formatString: #,0
+		lineageTag: b4c5d6e7-f8a9-0123-4567-123456789012
+
+	/// Number of active customers
+	measure 'Active Customers' = CALCULATE(COUNTROWS(customers), customers[is_active] = TRUE)
+		formatString: #,0
+		lineageTag: c5d6e7f8-a9b0-1234-5678-234567890123
+
+	/// Total lifetime value
+	measure 'Total Lifetime Value' = SUM(customers[lifetime_value])
+		formatString: \$#,0.00
+		lineageTag: d6e7f8a9-b0c1-2345-6789-345678901234
+
+	/// Average lifetime value per customer
+	measure 'Avg Lifetime Value' = AVERAGE(customers[lifetime_value])
+		formatString: \$#,0.00
+		lineageTag: e7f8a9b0-c1d2-3456-7890-456789012345
+
+	partition customers = m
+		mode: directQuery
+		source =
+			let
+				Source = Databricks.Catalogs(DatabricksServer, DatabricksHttpPath, [Catalog=DatabricksCatalog, Database=DatabricksSchema]),
+				Database = Source{[Name=DatabricksCatalog, Kind="Database"]}[Data],
+				Schema = Database{[Name=DatabricksSchema, Kind="Schema"]}[Data],
+				Table = Schema{[Name="customers", Kind="Table"]}[Data]
+			in
+				Table
+
+	annotation PBI_ResultType = Table

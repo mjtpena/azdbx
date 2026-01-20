@@ -1,0 +1,29 @@
+{
+    "name": "pipeline_python_script_activity",
+    "properties": {
+        "description": "Pipeline demonstrating Databricks Python activity (runs .py file from DBFS)",
+        "activities": [
+            {
+                "name": "Run_Python_ETL_Script",
+                "type": "DatabricksPython",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "pythonFile": "dbfs:/demo-scripts/sample_etl.py",
+                    "parameters": ["--env", "demo"]
+                },
+                "linkedServiceName": {
+                    "referenceName": "ls_databricks_demo",
+                    "type": "LinkedServiceReference"
+                }
+            }
+        ]
+    }
+}

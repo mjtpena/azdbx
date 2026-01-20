@@ -1,0 +1,95 @@
+/// Revenue table - Revenue transactions from Databricks Unity Catalog
+table revenue
+	lineageTag: bbbb1111-2222-3333-4444-555555555555
+	
+	column revenue_id
+		dataType: int64
+		formatString: 0
+		lineageTag: bbb21111-2222-3333-4444-555555555555
+		summarizeBy: none
+		sourceColumn: revenue_id
+
+	column customer_id
+		dataType: int64
+		formatString: 0
+		lineageTag: bbb31111-2222-3333-4444-555555555555
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column product_id
+		dataType: int64
+		formatString: 0
+		lineageTag: bbb41111-2222-3333-4444-555555555555
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column amount
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: bbb51111-2222-3333-4444-555555555555
+		summarizeBy: sum
+		sourceColumn: amount
+
+	column transaction_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: bbb61111-2222-3333-4444-555555555555
+		summarizeBy: none
+		sourceColumn: transaction_date
+
+	column payment_method
+		dataType: string
+		lineageTag: bbb71111-2222-3333-4444-555555555555
+		summarizeBy: none
+		sourceColumn: payment_method
+
+	column invoice_number
+		dataType: string
+		lineageTag: bbb81111-2222-3333-4444-555555555555
+		summarizeBy: none
+		sourceColumn: invoice_number
+
+	column currency
+		dataType: string
+		lineageTag: bbb91111-2222-3333-4444-555555555555
+		summarizeBy: none
+		sourceColumn: currency
+
+	/// Total Revenue
+	measure 'Total Revenue' = SUM(revenue[amount])
+		formatString: \$#,0.00
+		lineageTag: bbba1111-2222-3333-4444-555555555555
+
+	/// Total Transactions
+	measure 'Total Transactions' = COUNTROWS(revenue)
+		formatString: #,0
+		lineageTag: bbbb2111-2222-3333-4444-555555555555
+
+	/// Average Transaction Value
+	measure 'Avg Transaction Value' = AVERAGE(revenue[amount])
+		formatString: \$#,0.00
+		lineageTag: bbbc1111-2222-3333-4444-555555555555
+
+	/// Revenue by Credit Card
+	measure 'Credit Card Revenue' = CALCULATE(SUM(revenue[amount]), revenue[payment_method] = "credit_card")
+		formatString: \$#,0.00
+		lineageTag: bbbd1111-2222-3333-4444-555555555555
+
+	/// Revenue this Year (example)
+	measure 'YTD Revenue' = 
+		TOTALYTD(SUM(revenue[amount]), revenue[transaction_date])
+		formatString: \$#,0.00
+		lineageTag: bbbe1111-2222-3333-4444-555555555555
+
+	partition revenue = m
+		mode: directQuery
+		source =
+			let
+				Source = Databricks.Catalogs(DatabricksServer, DatabricksHttpPath, [Catalog=DatabricksCatalog, Database=DatabricksSchema]),
+				Database = Source{[Name=DatabricksCatalog, Kind="Database"]}[Data],
+				Schema = Database{[Name=DatabricksSchema, Kind="Schema"]}[Data],
+				Table = Schema{[Name="revenue", Kind="Table"]}[Data]
+			in
+				Table
+
+	annotation PBI_ResultType = Table

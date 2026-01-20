@@ -1,0 +1,31 @@
+/// Databricks Server Hostname parameter
+expression DatabricksServer =
+		"adb-7405610468438613.13.azuredatabricks.net"
+	lineageTag: a1b2c3d4-e5f6-7890-1234-567890abcdef
+	queryGroup: Parameters
+	annotation PBI_NavigationStepName = Navigation
+	annotation PBI_ResultType = Text
+
+/// Databricks HTTP Path parameter  
+expression DatabricksHttpPath =
+		"/sql/1.0/warehouses/af0a86ba72e5ef65"
+	lineageTag: b2c3d4e5-f6a7-8901-2345-67890abcdef0
+	queryGroup: Parameters
+	annotation PBI_NavigationStepName = Navigation
+	annotation PBI_ResultType = Text
+
+/// Databricks Catalog parameter
+expression DatabricksCatalog =
+		"dbw_adbxdemo_001"
+	lineageTag: c3d4e5f6-a7b8-9012-3456-7890abcdef01
+	queryGroup: Parameters
+	annotation PBI_NavigationStepName = Navigation
+	annotation PBI_ResultType = Text
+
+/// Databricks Schema parameter
+expression DatabricksSchema =
+		"fabric_mirror_demo"
+	lineageTag: d4e5f6a7-b8c9-0123-4567-890abcdef012
+	queryGroup: Parameters
+	annotation PBI_NavigationStepName = Navigation
+	annotation PBI_ResultType = Text

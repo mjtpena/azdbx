@@ -1,0 +1,22 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/mirroredDatabase/sourceDefinition/2025-01/schema.json",
+  "properties": {
+    "source": {
+      "type": "AzureDatabricksUnity",
+      "typeProperties": {
+        "workspaceUrl": "{{ .WorkspaceUrl }}",
+        "catalog": "{{ .Catalog }}",
+        "schema": "{{ .Schema }}"
+      },
+      "authentication": {
+        "type": "InteractiveAuthentication"
+      }
+    },
+    "target": {
+      "typeProperties": {
+        "replicationMode": "Continuous",
+        "tableSelectionType": "IncludeAll"
+      }
+    }
+  }
+}

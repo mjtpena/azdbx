@@ -1,0 +1,11 @@
+{
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "DatabricksDemo"
+  },
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "config": {
+    "logicalId": "c6d095ce-13db-4965-8914-5b3f475b3e3c",
+    "version": "2.0"
+  }
+}

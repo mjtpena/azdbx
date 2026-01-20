@@ -1,0 +1,213 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/1.0.0/schema.json",
+    "themeCollection": {
+        "baseTheme": {
+            "name": "CY25SU01",
+            "reportVersionAtImport": "5.55",
+            "type": "SharedResources"
+        }
+    },
+    "activeSectionIndex": 0,
+    "sections": [
+        {
+            "name": "ReportSection",
+            "displayName": "Overview",
+            "displayOption": 1,
+            "width": 1280,
+            "height": 720,
+            "visualContainers": [
+                {
+                    "x": 20,
+                    "y": 20,
+                    "z": 1,
+                    "width": 400,
+                    "height": 60,
+                    "config": "{\"name\":\"titleTextbox\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":0,\"z\":0,\"width\":400,\"height\":60,\"tabOrder\":0}}],\"singleVisual\":{\"visualType\":\"textbox\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"paragraphs\":[{\"textRuns\":[{\"value\":\"Databricks Unity Catalog Dashboard\",\"textStyle\":{\"fontFamily\":\"Segoe UI Semibold\",\"fontSize\":\"24pt\",\"fontWeight\":\"bold\"}}]}]}}]}}}",
+                    "filters": "[]"
+                },
+                {
+                    "x": 20,
+                    "y": 100,
+                    "z": 2,
+                    "width": 200,
+                    "height": 150,
+                    "config": "{\"name\":\"cardCustomers\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":0,\"z\":0,\"width\":200,\"height\":150,\"tabOrder\":1}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"customers.Total Customers\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"c\",\"Entity\":\"customers\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"c\"}},\"Property\":\"Total Customers\"},\"Name\":\"customers.Total Customers\"}]},\"drillFilterOtherVisuals\":true}}",
+                    "filters": "[]",
+                    "query": "{\"Commands\":[{\"SemanticQueryDataShapeCommand\":{\"Query\":{\"Version\":2,\"From\":[{\"Name\":\"c\",\"Entity\":\"customers\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"c\"}},\"Property\":\"Total Customers\"},\"Name\":\"customers.Total Customers\"}]}}}]}"
+                },
+                {
+                    "x": 240,
+                    "y": 100,
+                    "z": 3,
+                    "width": 200,
+                    "height": 150,
+                    "config": "{\"name\":\"cardRevenue\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":0,\"z\":0,\"width\":200,\"height\":150,\"tabOrder\":2}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"revenue.Total Revenue\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"r\",\"Entity\":\"revenue\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"Total Revenue\"},\"Name\":\"revenue.Total Revenue\"}]},\"drillFilterOtherVisuals\":true}}",
+                    "filters": "[]",
+                    "query": "{\"Commands\":[{\"SemanticQueryDataShapeCommand\":{\"Query\":{\"Version\":2,\"From\":[{\"Name\":\"r\",\"Entity\":\"revenue\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"Total Revenue\"},\"Name\":\"revenue.Total Revenue\"}]}}}]}"
+                },
+                {
+                    "x": 460,
+                    "y": 100,
+                    "z": 4,
+                    "width": 200,
+                    "height": 150,
+                    "config": "{\"name\":\"cardMRR\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":0,\"z\":0,\"width\":200,\"height\":150,\"tabOrder\":3}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"subscriptions.MRR\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"s\",\"Entity\":\"subscriptions\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"MRR\"},\"Name\":\"subscriptions.MRR\"}]},\"drillFilterOtherVisuals\":true}}",
+                    "filters": "[]",
+                    "query": "{\"Commands\":[{\"SemanticQueryDataShapeCommand\":{\"Query\":{\"Version\":2,\"From\":[{\"Name\":\"s\",\"Entity\":\"subscriptions\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"MRR\"},\"Name\":\"subscriptions.MRR\"}]}}}]}"
+                },
+                {
+                    "x": 680,
+                    "y": 100,
+                    "z": 5,
+                    "width": 200,
+                    "height": 150,
+                    "config": "{\"name\":\"cardProducts\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":0,\"z\":0,\"width\":200,\"height\":150,\"tabOrder\":4}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"products.Total Products\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"p\",\"Entity\":\"products\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"Total Products\"},\"Name\":\"products.Total Products\"}]},\"drillFilterOtherVisuals\":true}}",
+                    "filters": "[]",
+                    "query": "{\"Commands\":[{\"SemanticQueryDataShapeCommand\":{\"Query\":{\"Version\":2,\"From\":[{\"Name\":\"p\",\"Entity\":\"products\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"Total Products\"},\"Name\":\"products.Total Products\"}]}}}]}"
+                },
+                {
+                    "x": 20,
+                    "y": 280,
+                    "z": 6,
+                    "width": 600,
+                    "height": 400,
+                    "config": "{\"name\":\"barChartSegment\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":0,\"z\":0,\"width\":600,\"height\":400,\"tabOrder\":5}}],\"singleVisual\":{\"visualType\":\"barChart\",\"projections\":{\"Category\":[{\"queryRef\":\"customers.segment\",\"active\":true}],\"Y\":[{\"queryRef\":\"customers.Total Customers\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"c\",\"Entity\":\"customers\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"c\"}},\"Property\":\"segment\"},\"Name\":\"customers.segment\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"c\"}},\"Property\":\"Total Customers\"},\"Name\":\"customers.Total Customers\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Customers by Segment'\"}}}}}]}}}",
+                    "filters": "[]",
+                    "query": "{\"Commands\":[{\"SemanticQueryDataShapeCommand\":{\"Query\":{\"Version\":2,\"From\":[{\"Name\":\"c\",\"Entity\":\"customers\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"c\"}},\"Property\":\"segment\"},\"Name\":\"customers.segment\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"c\"}},\"Property\":\"Total Customers\"},\"Name\":\"customers.Total Customers\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"c\"}},\"Property\":\"Total Customers\"}}}]}}}]}"
+                },
+                {
+                    "x": 640,
+                    "y": 280,
+                    "z": 7,
+                    "width": 600,
+                    "height": 400,
+                    "config": "{\"name\":\"pieChartPlan\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":0,\"z\":0,\"width\":600,\"height\":400,\"tabOrder\":6}}],\"singleVisual\":{\"visualType\":\"pieChart\",\"projections\":{\"Category\":[{\"queryRef\":\"subscriptions.plan_type\",\"active\":true}],\"Y\":[{\"queryRef\":\"subscriptions.MRR\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"s\",\"Entity\":\"subscriptions\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"plan_type\"},\"Name\":\"subscriptions.plan_type\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"MRR\"},\"Name\":\"subscriptions.MRR\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'MRR by Plan Type'\"}}}}}]}}}",
+                    "filters": "[]",
+                    "query": "{\"Commands\":[{\"SemanticQueryDataShapeCommand\":{\"Query\":{\"Version\":2,\"From\":[{\"Name\":\"s\",\"Entity\":\"subscriptions\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"plan_type\"},\"Name\":\"subscriptions.plan_type\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"MRR\"},\"Name\":\"subscriptions.MRR\"}]}}}]}"
+                }
+            ],
+            "filters": "[]"
+        },
+        {
+            "name": "ReportSection2",
+            "displayName": "Revenue Analysis",
+            "displayOption": 1,
+            "width": 1280,
+            "height": 720,
+            "visualContainers": [
+                {
+                    "x": 20,
+                    "y": 20,
+                    "z": 1,
+                    "width": 400,
+                    "height": 60,
+                    "config": "{\"name\":\"revTitleTextbox\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":0,\"z\":0,\"width\":400,\"height\":60,\"tabOrder\":0}}],\"singleVisual\":{\"visualType\":\"textbox\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"paragraphs\":[{\"textRuns\":[{\"value\":\"Revenue Analysis\",\"textStyle\":{\"fontFamily\":\"Segoe UI Semibold\",\"fontSize\":\"24pt\",\"fontWeight\":\"bold\"}}]}]}}]}}}",
+                    "filters": "[]"
+                },
+                {
+                    "x": 20,
+                    "y": 100,
+                    "z": 2,
+                    "width": 600,
+                    "height": 300,
+                    "config": "{\"name\":\"tableRevenue\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":0,\"z\":0,\"width\":600,\"height\":300,\"tabOrder\":1}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"customers.customer_name\"},{\"queryRef\":\"customers.segment\"},{\"queryRef\":\"revenue.Total Revenue\"},{\"queryRef\":\"revenue.Total Transactions\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"c\",\"Entity\":\"customers\",\"Type\":0},{\"Name\":\"r\",\"Entity\":\"revenue\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"c\"}},\"Property\":\"customer_name\"},\"Name\":\"customers.customer_name\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"c\"}},\"Property\":\"segment\"},\"Name\":\"customers.segment\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"Total Revenue\"},\"Name\":\"revenue.Total Revenue\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"Total Transactions\"},\"Name\":\"revenue.Total Transactions\"}]},\"drillFilterOtherVisuals\":true}}",
+                    "filters": "[]",
+                    "query": "{\"Commands\":[{\"SemanticQueryDataShapeCommand\":{\"Query\":{\"Version\":2,\"From\":[{\"Name\":\"c\",\"Entity\":\"customers\",\"Type\":0},{\"Name\":\"r\",\"Entity\":\"revenue\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"c\"}},\"Property\":\"customer_name\"},\"Name\":\"customers.customer_name\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"c\"}},\"Property\":\"segment\"},\"Name\":\"customers.segment\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"Total Revenue\"},\"Name\":\"revenue.Total Revenue\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"Total Transactions\"},\"Name\":\"revenue.Total Transactions\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"Total Revenue\"}}}]}}}]}"
+                },
+                {
+                    "x": 640,
+                    "y": 100,
+                    "z": 3,
+                    "width": 600,
+                    "height": 300,
+                    "config": "{\"name\":\"barRevByPayment\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":0,\"z\":0,\"width\":600,\"height\":300,\"tabOrder\":2}}],\"singleVisual\":{\"visualType\":\"barChart\",\"projections\":{\"Category\":[{\"queryRef\":\"revenue.payment_method\",\"active\":true}],\"Y\":[{\"queryRef\":\"revenue.Total Revenue\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"r\",\"Entity\":\"revenue\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"payment_method\"},\"Name\":\"revenue.payment_method\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"Total Revenue\"},\"Name\":\"revenue.Total Revenue\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Revenue by Payment Method'\"}}}}}]}}}",
+                    "filters": "[]",
+                    "query": "{\"Commands\":[{\"SemanticQueryDataShapeCommand\":{\"Query\":{\"Version\":2,\"From\":[{\"Name\":\"r\",\"Entity\":\"revenue\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"payment_method\"},\"Name\":\"revenue.payment_method\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"Total Revenue\"},\"Name\":\"revenue.Total Revenue\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"Total Revenue\"}}}]}}}]}"
+                },
+                {
+                    "x": 20,
+                    "y": 420,
+                    "z": 4,
+                    "width": 1220,
+                    "height": 280,
+                    "config": "{\"name\":\"barRevByCategory\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":0,\"z\":0,\"width\":1220,\"height\":280,\"tabOrder\":3}}],\"singleVisual\":{\"visualType\":\"clusteredBarChart\",\"projections\":{\"Category\":[{\"queryRef\":\"products.category\",\"active\":true}],\"Y\":[{\"queryRef\":\"revenue.Total Revenue\"},{\"queryRef\":\"revenue.Total Transactions\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"p\",\"Entity\":\"products\",\"Type\":0},{\"Name\":\"r\",\"Entity\":\"revenue\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"category\"},\"Name\":\"products.category\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"Total Revenue\"},\"Name\":\"revenue.Total Revenue\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"Total Transactions\"},\"Name\":\"revenue.Total Transactions\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Revenue & Transactions by Product Category'\"}}}}}]}}}",
+                    "filters": "[]",
+                    "query": "{\"Commands\":[{\"SemanticQueryDataShapeCommand\":{\"Query\":{\"Version\":2,\"From\":[{\"Name\":\"p\",\"Entity\":\"products\",\"Type\":0},{\"Name\":\"r\",\"Entity\":\"revenue\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"category\"},\"Name\":\"products.category\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"Total Revenue\"},\"Name\":\"revenue.Total Revenue\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"Total Transactions\"},\"Name\":\"revenue.Total Transactions\"}]}}}]}"
+                }
+            ],
+            "filters": "[]"
+        },
+        {
+            "name": "ReportSection3",
+            "displayName": "Subscriptions",
+            "displayOption": 1,
+            "width": 1280,
+            "height": 720,
+            "visualContainers": [
+                {
+                    "x": 20,
+                    "y": 20,
+                    "z": 1,
+                    "width": 400,
+                    "height": 60,
+                    "config": "{\"name\":\"subsTitleTextbox\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":0,\"z\":0,\"width\":400,\"height\":60,\"tabOrder\":0}}],\"singleVisual\":{\"visualType\":\"textbox\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"paragraphs\":[{\"textRuns\":[{\"value\":\"Subscription Analytics\",\"textStyle\":{\"fontFamily\":\"Segoe UI Semibold\",\"fontSize\":\"24pt\",\"fontWeight\":\"bold\"}}]}]}}]}}}",
+                    "filters": "[]"
+                },
+                {
+                    "x": 20,
+                    "y": 100,
+                    "z": 2,
+                    "width": 200,
+                    "height": 120,
+                    "config": "{\"name\":\"cardARR\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":0,\"z\":0,\"width\":200,\"height\":120,\"tabOrder\":1}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"subscriptions.ARR\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"s\",\"Entity\":\"subscriptions\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"ARR\"},\"Name\":\"subscriptions.ARR\"}]},\"drillFilterOtherVisuals\":true}}",
+                    "filters": "[]",
+                    "query": "{\"Commands\":[{\"SemanticQueryDataShapeCommand\":{\"Query\":{\"Version\":2,\"From\":[{\"Name\":\"s\",\"Entity\":\"subscriptions\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"ARR\"},\"Name\":\"subscriptions.ARR\"}]}}}]}"
+                },
+                {
+                    "x": 240,
+                    "y": 100,
+                    "z": 3,
+                    "width": 200,
+                    "height": 120,
+                    "config": "{\"name\":\"cardActiveSubs\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":0,\"z\":0,\"width\":200,\"height\":120,\"tabOrder\":2}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"subscriptions.Active Subscriptions\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"s\",\"Entity\":\"subscriptions\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"Active Subscriptions\"},\"Name\":\"subscriptions.Active Subscriptions\"}]},\"drillFilterOtherVisuals\":true}}",
+                    "filters": "[]",
+                    "query": "{\"Commands\":[{\"SemanticQueryDataShapeCommand\":{\"Query\":{\"Version\":2,\"From\":[{\"Name\":\"s\",\"Entity\":\"subscriptions\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"Active Subscriptions\"},\"Name\":\"subscriptions.Active Subscriptions\"}]}}}]}"
+                },
+                {
+                    "x": 460,
+                    "y": 100,
+                    "z": 4,
+                    "width": 200,
+                    "height": 120,
+                    "config": "{\"name\":\"cardChurn\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":0,\"z\":0,\"width\":200,\"height\":120,\"tabOrder\":3}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"subscriptions.Churn Rate\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"s\",\"Entity\":\"subscriptions\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"Churn Rate\"},\"Name\":\"subscriptions.Churn Rate\"}]},\"drillFilterOtherVisuals\":true}}",
+                    "filters": "[]",
+                    "query": "{\"Commands\":[{\"SemanticQueryDataShapeCommand\":{\"Query\":{\"Version\":2,\"From\":[{\"Name\":\"s\",\"Entity\":\"subscriptions\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"Churn Rate\"},\"Name\":\"subscriptions.Churn Rate\"}]}}}]}"
+                },
+                {
+                    "x": 20,
+                    "y": 240,
+                    "z": 5,
+                    "width": 600,
+                    "height": 400,
+                    "config": "{\"name\":\"donutStatus\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":0,\"z\":0,\"width\":600,\"height\":400,\"tabOrder\":4}}],\"singleVisual\":{\"visualType\":\"donutChart\",\"projections\":{\"Category\":[{\"queryRef\":\"subscriptions.status\",\"active\":true}],\"Y\":[{\"queryRef\":\"subscriptions.Total Subscriptions\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"s\",\"Entity\":\"subscriptions\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"status\"},\"Name\":\"subscriptions.status\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"Total Subscriptions\"},\"Name\":\"subscriptions.Total Subscriptions\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Subscriptions by Status'\"}}}}}]}}}",
+                    "filters": "[]",
+                    "query": "{\"Commands\":[{\"SemanticQueryDataShapeCommand\":{\"Query\":{\"Version\":2,\"From\":[{\"Name\":\"s\",\"Entity\":\"subscriptions\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"status\"},\"Name\":\"subscriptions.status\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"Total Subscriptions\"},\"Name\":\"subscriptions.Total Subscriptions\"}]}}}]}"
+                },
+                {
+                    "x": 640,
+                    "y": 240,
+                    "z": 6,
+                    "width": 600,
+                    "height": 400,
+                    "config": "{\"name\":\"barBillingCycle\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":0,\"z\":0,\"width\":600,\"height\":400,\"tabOrder\":5}}],\"singleVisual\":{\"visualType\":\"barChart\",\"projections\":{\"Category\":[{\"queryRef\":\"subscriptions.billing_cycle\",\"active\":true}],\"Y\":[{\"queryRef\":\"subscriptions.MRR\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"s\",\"Entity\":\"subscriptions\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"billing_cycle\"},\"Name\":\"subscriptions.billing_cycle\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"MRR\"},\"Name\":\"subscriptions.MRR\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'MRR by Billing Cycle'\"}}}}}]}}}",
+                    "filters": "[]",
+                    "query": "{\"Commands\":[{\"SemanticQueryDataShapeCommand\":{\"Query\":{\"Version\":2,\"From\":[{\"Name\":\"s\",\"Entity\":\"subscriptions\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"billing_cycle\"},\"Name\":\"subscriptions.billing_cycle\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"MRR\"},\"Name\":\"subscriptions.MRR\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"MRR\"}}}]}}}]}"
+                }
+            ],
+            "filters": "[]"
+        }
+    ],
+    "config": "{\"version\":\"5.55\",\"themeCollection\":{\"baseTheme\":{\"name\":\"CY25SU01\",\"reportVersionAtImport\":\"5.55\",\"type\":\"SharedResources\"}},\"activeSectionIndex\":0,\"defaultDrillFilterOtherVisuals\":true,\"linguisticSchemaSyncVersion\":2,\"settings\":{\"useStylableVisualContainerHeader\":true,\"exportDataMode\":1}}",
+    "filters": "[]",
+    "resourcePackages": []
+}

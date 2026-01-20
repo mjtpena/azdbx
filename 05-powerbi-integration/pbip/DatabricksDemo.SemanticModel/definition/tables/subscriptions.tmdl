@@ -1,0 +1,97 @@
+/// Subscriptions table - Customer subscriptions from Databricks Unity Catalog
+table subscriptions
+	lineageTag: aaaa1111-2222-3333-4444-555555555555
+	
+	column subscription_id
+		dataType: int64
+		formatString: 0
+		lineageTag: aaa21111-2222-3333-4444-555555555555
+		summarizeBy: none
+		sourceColumn: subscription_id
+
+	column customer_id
+		dataType: int64
+		formatString: 0
+		lineageTag: aaa31111-2222-3333-4444-555555555555
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column plan_type
+		dataType: string
+		lineageTag: aaa41111-2222-3333-4444-555555555555
+		summarizeBy: none
+		sourceColumn: plan_type
+
+	column status
+		dataType: string
+		lineageTag: aaa51111-2222-3333-4444-555555555555
+		summarizeBy: none
+		sourceColumn: status
+
+	column monthly_amount
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: aaa61111-2222-3333-4444-555555555555
+		summarizeBy: sum
+		sourceColumn: monthly_amount
+
+	column start_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: aaa71111-2222-3333-4444-555555555555
+		summarizeBy: none
+		sourceColumn: start_date
+
+	column end_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: aaa81111-2222-3333-4444-555555555555
+		summarizeBy: none
+		sourceColumn: end_date
+
+	column billing_cycle
+		dataType: string
+		lineageTag: aaa91111-2222-3333-4444-555555555555
+		summarizeBy: none
+		sourceColumn: billing_cycle
+
+	/// Total active subscriptions
+	measure 'Total Subscriptions' = COUNTROWS(subscriptions)
+		formatString: #,0
+		lineageTag: aaab1111-2222-3333-4444-555555555555
+
+	/// Active subscriptions count
+	measure 'Active Subscriptions' = CALCULATE(COUNTROWS(subscriptions), subscriptions[status] = "active")
+		formatString: #,0
+		lineageTag: aaac1111-2222-3333-4444-555555555555
+
+	/// Monthly Recurring Revenue
+	measure MRR = CALCULATE(SUM(subscriptions[monthly_amount]), subscriptions[status] = "active")
+		formatString: \$#,0.00
+		lineageTag: aaad1111-2222-3333-4444-555555555555
+
+	/// Annual Recurring Revenue
+	measure ARR = [MRR] * 12
+		formatString: \$#,0.00
+		lineageTag: aaae1111-2222-3333-4444-555555555555
+
+	/// Churn Rate
+	measure 'Churn Rate' = 
+		var CanceledSubs = CALCULATE(COUNTROWS(subscriptions), subscriptions[status] = "canceled")
+		var TotalSubs = COUNTROWS(subscriptions)
+		return DIVIDE(CanceledSubs, TotalSubs, 0)
+		formatString: 0.00%
+		lineageTag: aaaf1111-2222-3333-4444-555555555555
+
+	partition subscriptions = m
+		mode: directQuery
+		source =
+			let
+				Source = Databricks.Catalogs(DatabricksServer, DatabricksHttpPath, [Catalog=DatabricksCatalog, Database=DatabricksSchema]),
+				Database = Source{[Name=DatabricksCatalog, Kind="Database"]}[Data],
+				Schema = Database{[Name=DatabricksSchema, Kind="Schema"]}[Data],
+				Table = Schema{[Name="subscriptions", Kind="Table"]}[Data]
+			in
+				Table
+
+	annotation PBI_ResultType = Table

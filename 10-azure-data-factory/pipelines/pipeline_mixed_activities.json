@@ -1,0 +1,79 @@
+{
+    "name": "pipeline_mixed_databricks_activities",
+    "properties": {
+        "description": "Pipeline demonstrating Notebook + Python activities in sequence",
+        "activities": [
+            {
+                "name": "Step1_Setup_Notebook",
+                "type": "DatabricksNotebook",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "notebookPath": "/Shared/azure-databricks-demos/01-adls-gen2-integration/01-setup-adls-connection"
+                },
+                "linkedServiceName": {
+                    "referenceName": "ls_databricks_demo",
+                    "type": "LinkedServiceReference"
+                }
+            },
+            {
+                "name": "Step2_Python_ETL",
+                "type": "DatabricksPython",
+                "dependsOn": [
+                    {
+                        "activity": "Step1_Setup_Notebook",
+                        "dependencyConditions": ["Succeeded"]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "pythonFile": "dbfs:/demo-scripts/sample_etl.py",
+                    "parameters": ["--mode", "production"]
+                },
+                "linkedServiceName": {
+                    "referenceName": "ls_databricks_demo",
+                    "type": "LinkedServiceReference"
+                }
+            },
+            {
+                "name": "Step3_Final_Notebook",
+                "type": "DatabricksNotebook",
+                "dependsOn": [
+                    {
+                        "activity": "Step2_Python_ETL",
+                        "dependencyConditions": ["Succeeded"]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "notebookPath": "/Shared/azure-databricks-demos/05-powerbi-integration/01-prepare-gold-tables"
+                },
+                "linkedServiceName": {
+                    "referenceName": "ls_databricks_demo",
+                    "type": "LinkedServiceReference"
+                }
+            }
+        ]
+    }
+}

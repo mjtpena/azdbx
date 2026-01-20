@@ -1,0 +1,166 @@
+{
+    "name": "DatabricksDemo",
+    "compatibilityLevel": 1567,
+    "model": {
+        "culture": "en-US",
+        "defaultPowerBIDataSourceVersion": "powerBI_V3",
+        "sourceQueryCulture": "en-US",
+        "annotations": [
+            {
+                "name": "PBI_QueryOrder",
+                "value": "[\"customers\",\"products\",\"subscriptions\",\"revenue\"]"
+            }
+        ],
+        "expressions": [
+            {
+                "name": "DatabricksServer",
+                "kind": "m",
+                "expression": "\"adb-7405610468438613.13.azuredatabricks.net\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+            },
+            {
+                "name": "DatabricksHttpPath",
+                "kind": "m",
+                "expression": "\"/sql/1.0/warehouses/af0a86ba72e5ef65\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+            },
+            {
+                "name": "DatabricksCatalog",
+                "kind": "m",
+                "expression": "\"dbw_adbxdemo_001\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+            },
+            {
+                "name": "DatabricksSchema",
+                "kind": "m",
+                "expression": "\"fabric_mirror_demo\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+            }
+        ],
+        "tables": [
+            {
+                "name": "customers",
+                "columns": [
+                    { "name": "customer_id", "dataType": "string", "sourceColumn": "customer_id", "summarizeBy": "none" },
+                    { "name": "customer_name", "dataType": "string", "sourceColumn": "customer_name", "summarizeBy": "none" },
+                    { "name": "email", "dataType": "string", "sourceColumn": "email", "summarizeBy": "none" },
+                    { "name": "region", "dataType": "string", "sourceColumn": "region", "summarizeBy": "none" },
+                    { "name": "country", "dataType": "string", "sourceColumn": "country", "summarizeBy": "none" },
+                    { "name": "segment", "dataType": "string", "sourceColumn": "segment", "summarizeBy": "none" },
+                    { "name": "status", "dataType": "string", "sourceColumn": "status", "summarizeBy": "none" },
+                    { "name": "created_date", "dataType": "dateTime", "sourceColumn": "created_date", "summarizeBy": "none" }
+                ],
+                "measures": [
+                    { "name": "Total Customers", "expression": "COUNTROWS(customers)", "formatString": "#,0" },
+                    { "name": "Active Customers", "expression": "CALCULATE(COUNTROWS(customers), customers[status] = \"Active\")", "formatString": "#,0" }
+                ],
+                "partitions": [
+                    {
+                        "name": "customers",
+                        "mode": "directQuery",
+                        "source": {
+                            "type": "m",
+                            "expression": "let\n    Source = Databricks.Query(DatabricksServer, DatabricksHttpPath, \"SELECT * FROM \" & DatabricksCatalog & \".\" & DatabricksSchema & \".customers\", [CommandTimeout=#duration(0, 0, 10, 0)])\nin\n    Source"
+                        }
+                    }
+                ]
+            },
+            {
+                "name": "products",
+                "columns": [
+                    { "name": "product_id", "dataType": "string", "sourceColumn": "product_id", "summarizeBy": "none" },
+                    { "name": "product_name", "dataType": "string", "sourceColumn": "product_name", "summarizeBy": "none" },
+                    { "name": "category", "dataType": "string", "sourceColumn": "category", "summarizeBy": "none" },
+                    { "name": "price", "dataType": "double", "sourceColumn": "price", "summarizeBy": "sum", "formatString": "\\$#,0.00" },
+                    { "name": "created_date", "dataType": "dateTime", "sourceColumn": "created_date", "summarizeBy": "none" }
+                ],
+                "measures": [
+                    { "name": "Total Products", "expression": "COUNTROWS(products)", "formatString": "#,0" },
+                    { "name": "Avg Price", "expression": "AVERAGE(products[price])", "formatString": "\\$#,0.00" }
+                ],
+                "partitions": [
+                    {
+                        "name": "products",
+                        "mode": "directQuery",
+                        "source": {
+                            "type": "m",
+                            "expression": "let\n    Source = Databricks.Query(DatabricksServer, DatabricksHttpPath, \"SELECT * FROM \" & DatabricksCatalog & \".\" & DatabricksSchema & \".products\", [CommandTimeout=#duration(0, 0, 10, 0)])\nin\n    Source"
+                        }
+                    }
+                ]
+            },
+            {
+                "name": "subscriptions",
+                "columns": [
+                    { "name": "subscription_id", "dataType": "string", "sourceColumn": "subscription_id", "summarizeBy": "none" },
+                    { "name": "customer_id", "dataType": "string", "sourceColumn": "customer_id", "summarizeBy": "none" },
+                    { "name": "product_id", "dataType": "string", "sourceColumn": "product_id", "summarizeBy": "none" },
+                    { "name": "plan_type", "dataType": "string", "sourceColumn": "plan_type", "summarizeBy": "none" },
+                    { "name": "status", "dataType": "string", "sourceColumn": "status", "summarizeBy": "none" },
+                    { "name": "monthly_amount", "dataType": "double", "sourceColumn": "monthly_amount", "summarizeBy": "sum", "formatString": "\\$#,0.00" },
+                    { "name": "start_date", "dataType": "dateTime", "sourceColumn": "start_date", "summarizeBy": "none" },
+                    { "name": "end_date", "dataType": "dateTime", "sourceColumn": "end_date", "summarizeBy": "none" }
+                ],
+                "measures": [
+                    { "name": "Total Subscriptions", "expression": "COUNTROWS(subscriptions)", "formatString": "#,0" },
+                    { "name": "Active Subscriptions", "expression": "CALCULATE(COUNTROWS(subscriptions), subscriptions[status] = \"Active\")", "formatString": "#,0" },
+                    { "name": "MRR", "expression": "CALCULATE(SUM(subscriptions[monthly_amount]), subscriptions[status] = \"Active\")", "formatString": "\\$#,0.00" }
+                ],
+                "partitions": [
+                    {
+                        "name": "subscriptions",
+                        "mode": "directQuery",
+                        "source": {
+                            "type": "m",
+                            "expression": "let\n    Source = Databricks.Query(DatabricksServer, DatabricksHttpPath, \"SELECT * FROM \" & DatabricksCatalog & \".\" & DatabricksSchema & \".subscriptions\", [CommandTimeout=#duration(0, 0, 10, 0)])\nin\n    Source"
+                        }
+                    }
+                ]
+            },
+            {
+                "name": "revenue",
+                "columns": [
+                    { "name": "revenue_id", "dataType": "string", "sourceColumn": "revenue_id", "summarizeBy": "none" },
+                    { "name": "customer_id", "dataType": "string", "sourceColumn": "customer_id", "summarizeBy": "none" },
+                    { "name": "product_id", "dataType": "string", "sourceColumn": "product_id", "summarizeBy": "none" },
+                    { "name": "amount", "dataType": "double", "sourceColumn": "amount", "summarizeBy": "sum", "formatString": "\\$#,0.00" },
+                    { "name": "transaction_date", "dataType": "dateTime", "sourceColumn": "transaction_date", "summarizeBy": "none" },
+                    { "name": "payment_method", "dataType": "string", "sourceColumn": "payment_method", "summarizeBy": "none" }
+                ],
+                "measures": [
+                    { "name": "Total Revenue", "expression": "SUM(revenue[amount])", "formatString": "\\$#,0.00" },
+                    { "name": "Total Transactions", "expression": "COUNTROWS(revenue)", "formatString": "#,0" }
+                ],
+                "partitions": [
+                    {
+                        "name": "revenue",
+                        "mode": "directQuery",
+                        "source": {
+                            "type": "m",
+                            "expression": "let\n    Source = Databricks.Query(DatabricksServer, DatabricksHttpPath, \"SELECT * FROM \" & DatabricksCatalog & \".\" & DatabricksSchema & \".revenue\", [CommandTimeout=#duration(0, 0, 10, 0)])\nin\n    Source"
+                        }
+                    }
+                ]
+            }
+        ],
+        "relationships": [
+            {
+                "name": "CustomerSubscriptions",
+                "fromTable": "subscriptions",
+                "fromColumn": "customer_id",
+                "toTable": "customers",
+                "toColumn": "customer_id"
+            },
+            {
+                "name": "CustomerRevenue",
+                "fromTable": "revenue",
+                "fromColumn": "customer_id",
+                "toTable": "customers",
+                "toColumn": "customer_id"
+            },
+            {
+                "name": "ProductRevenue",
+                "fromTable": "revenue",
+                "fromColumn": "product_id",
+                "toTable": "products",
+                "toColumn": "product_id"
+            }
+        ]
+    }
+}

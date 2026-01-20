@@ -1,0 +1,141 @@
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+*.tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.code-workspace
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+.pytest_cache/
+.venv
+venv/
+ENV/
+env/
+
+# Credentials and Secrets (CRITICAL - NEVER COMMIT)
+*.token
+*.pat
+*.pem
+*.key
+*.secret
+*.credentials
+.env
+.env.local
+.env.*.local
+token.txt
+*-token.txt
+*-oauth-token.txt
+*-pat.txt
+*-token-*.txt
+*aad*.txt
+*oauth*.txt
+secrets.json
+credentials.json
+.azure/
+auth.json
+
+# API Keys and Authentication
+api_key
+apikey
+api-key
+*_key.txt
+*_secret.txt
+*_token.txt
+authorization_header.txt
+
+# Azure and Cloud
+*.publishsettings
+local.settings.json
+.azurerm*
+.azure
+sp-info.json
+sp-*.json
+sp-*.txt
+oauth-*.json
+oauth-*.txt
+pat-*.txt
+*-response.json
+
+# PowerBI and Reports
+*.pbix
+*.pbit
+*.pbidesktop
+DatabricksDemo.zip
+
+# Test/Temp files
+test-*.json
+*test*.json
+run-body.json
+create-*.json
+cred-*.txt
+
+# Build outputs
+dist/
+build/
+*.zip (except important ones - use specific exclusions)
+
+# Large files
+*.log
+logs/
+
+# Node modules (if any)
+node_modules/
+npm-debug.log
+
+# OS files
+Thumbs.db
+.AppleDouble
+.LSOverride
+
+# IDE temp files
+.vscode/launch.json
+.vscode/tasks.json
+
+# Azure DevOps
+.deployments
+
+# Personal directories
+personal/
+private/
+archive/
+

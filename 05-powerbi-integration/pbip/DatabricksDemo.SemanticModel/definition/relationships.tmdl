@@ -1,0 +1,15 @@
+/// Relationships between tables
+relationship CustomerSubscriptions
+	fromColumn: subscriptions.customer_id
+	toColumn: customers.customer_id
+	crossFilteringBehavior: bothDirections
+
+relationship CustomerRevenue
+	fromColumn: revenue.customer_id
+	toColumn: customers.customer_id
+	crossFilteringBehavior: bothDirections
+
+relationship ProductRevenue
+	fromColumn: revenue.product_id
+	toColumn: products.product_id
+	crossFilteringBehavior: bothDirections
